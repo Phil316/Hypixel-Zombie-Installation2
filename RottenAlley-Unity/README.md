@@ -1,0 +1,21 @@
+# Rotten Alley – Unity Zombie-Survival-Remake
+
+Eigenständiges Remake im Geist von Hypixel Zombies' "Dead End" (dunkle Gasse, verzweigte Routen, Barrikaden, Power-System, TNT-Zombies). Kein 1:1-Klon – eigene Namen, eigene Assets.
+
+## Struktur
+- `Docs/DeadEnd_LevelDesign.md` – Leveldesign-Konzept für den ersten Bereich
+- `Docs/Animationsplan_Mixamo.md` – kostenlose Mixamo-Animationen für Zombies & Spieler
+- `Assets/Scripts/Enemies/ZombieAI.cs` – Basis-Zombie-KI (NavMesh, State Machine, Health)
+- `Assets/Scripts/Enemies/TNTZombieAI.cs` – TNT-Zombie-Variante (Explosion, Flächenschaden)
+
+## Status
+- [x] Leveldesign-Konzept
+- [x] Zombie-KI (Standard + TNT)
+- [x] Animationsplan
+- [ ] Player-Controller (Bewegung + Schießen)
+- [ ] Wellen-/Spawn-System
+- [ ] Barrikaden-System
+- [ ] Greybox-Blockout des Levels
+
+## Hinweis zur Technik
+Code wird teilweise über kostenlose OpenRouter-Gratismodelle generiert und anschließend geprüft/korrigiert, um Claude-Chat-Limits zu schonen. Siehe Commit-Historie für Fortschritt.
