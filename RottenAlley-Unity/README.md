@@ -15,8 +15,10 @@ Eigenständiges Remake im Geist von Hypixel Zombies' "Dead End" (dunkle Gasse, v
 - [x] Player-Controller (Bewegung + Schießen)
 - [x] Wellen-/Spawn-System + Gold-System
 - [x] Barrikaden-System (inkl. Zombie-Angriff auf Barrikaden)
-- [ ] Perk-Maschinen & Power-System
-- [ ] Waffen-Shop / Waffenkiste
+- [x] Power-System + Perk-Maschine
+- [x] Wand-Waffenkauf (WallBuyPoint)
+- [ ] Interaktions-Controller am Spieler (E-Taste für Reparieren/Kaufen/Perks)
+- [ ] Einfaches UI (HUD: Gesundheit, Munition, Gold, Welle)
 - [ ] Greybox-Blockout des Levels (Unity-Szene)
 
 ## Hinweis zur Technik
