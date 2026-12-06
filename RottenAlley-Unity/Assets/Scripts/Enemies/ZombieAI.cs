@@ -21,6 +21,7 @@ public class ZombieAI : MonoBehaviour, IDamageable
     protected NavMeshAgent agent;
     protected Animator anim;
     protected Transform player;
+    protected Transform attackTarget; // Spieler ODER eine Barrikade, je nachdem was im Weg steht
     protected State state;
     protected float health;
     protected float lastAttackTime = -99f;
@@ -53,29 +54,65 @@ public class ZombieAI : MonoBehaviour, IDamageable
 
             case State.Chase:
                 agent.SetDestination(player.position);
-                if (dist <= attackRange) state = State.Attack;
+                var blockingBarricade = FindBarricadeInRange();
+                if (blockingBarricade != null)
+                {
+                    attackTarget = blockingBarricade;
+                    state = State.Attack;
+                }
+                else if (dist <= attackRange)
+                {
+                    attackTarget = player;
+                    state = State.Attack;
+                }
                 else if (dist > detectRange) state = State.Idle;
                 break;
 
             case State.Attack:
                 agent.ResetPath();
-                transform.LookAt(new Vector3(player.position.x, transform.position.y, player.position.z));
+                if (attackTarget != null)
+                    transform.LookAt(new Vector3(attackTarget.position.x, transform.position.y, attackTarget.position.z));
                 if (Time.time - lastAttackTime >= attackCooldown)
                 {
                     lastAttackTime = Time.time;
                     anim.SetTrigger("Attack");
                 }
-                if (dist > attackRange) state = State.Chase;
+
+                // Zurück zu Chase, wenn Ziel weg/kaputt ist oder außer Reichweite
+                bool barricadeStillBlocking = attackTarget != null && attackTarget.CompareTag("Barricade")
+                    && FindBarricadeInRange() == attackTarget;
+                bool playerStillInRange = attackTarget == player && dist <= attackRange;
+                if (!barricadeStillBlocking && !playerStillInRange) state = State.Chase;
                 break;
         }
 
         anim.SetFloat("Speed", agent.velocity.magnitude);
     }
 
+    // Prüft, ob eine Barrikade in Angriffsreichweite steht (versperrt den Weg zum Spieler)
+    protected Transform FindBarricadeInRange()
+    {
+        var hits = Physics.OverlapSphere(transform.position, attackRange);
+        foreach (var hit in hits)
+        {
+            if (hit.CompareTag("Barricade") && hit.TryGetComponent<Barricade>(out var b) && !b.IsFullyOpen)
+                return hit.transform;
+        }
+        return null;
+    }
+
     // Von einem Animation Event am Angriffs-Treffer-Frame aufrufen
     public void DealDamage()
     {
-        if (state != State.Attack) return;
+        if (state != State.Attack || attackTarget == null) return;
+
+        if (attackTarget.CompareTag("Barricade"))
+        {
+            if (attackTarget.TryGetComponent<Barricade>(out var barricade))
+                barricade.TakeDamage(attackDamage);
+            return;
+        }
+
         var hits = Physics.OverlapSphere(transform.position + transform.forward, attackRange);
         foreach (var hit in hits)
         {

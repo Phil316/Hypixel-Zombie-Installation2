@@ -14,8 +14,10 @@ Eigenständiges Remake im Geist von Hypixel Zombies' "Dead End" (dunkle Gasse, v
 - [x] Animationsplan
 - [x] Player-Controller (Bewegung + Schießen)
 - [x] Wellen-/Spawn-System + Gold-System
-- [ ] Barrikaden-System
-- [ ] Greybox-Blockout des Levels
+- [x] Barrikaden-System (inkl. Zombie-Angriff auf Barrikaden)
+- [ ] Perk-Maschinen & Power-System
+- [ ] Waffen-Shop / Waffenkiste
+- [ ] Greybox-Blockout des Levels (Unity-Szene)
 
 ## Hinweis zur Technik
 Code wird teilweise über kostenlose OpenRouter-Gratismodelle generiert und anschließend geprüft/korrigiert, um Claude-Chat-Limits zu schonen. Siehe Commit-Historie für Fortschritt.
