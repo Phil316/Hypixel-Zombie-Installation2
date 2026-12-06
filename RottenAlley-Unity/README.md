@@ -12,8 +12,8 @@ Eigenständiges Remake im Geist von Hypixel Zombies' "Dead End" (dunkle Gasse, v
 - [x] Leveldesign-Konzept
 - [x] Zombie-KI (Standard + TNT)
 - [x] Animationsplan
-- [ ] Player-Controller (Bewegung + Schießen)
-- [ ] Wellen-/Spawn-System
+- [x] Player-Controller (Bewegung + Schießen)
+- [x] Wellen-/Spawn-System + Gold-System
 - [ ] Barrikaden-System
 - [ ] Greybox-Blockout des Levels
 
