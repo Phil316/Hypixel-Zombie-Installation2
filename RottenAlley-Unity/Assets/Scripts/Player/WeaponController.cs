@@ -13,6 +13,8 @@ public class WeaponController : MonoBehaviour
     public AudioClip fireSound, reloadSound;
 
     public event System.Action<int, int> OnAmmoChanged;
+    public int CurrentAmmo => currentAmmo;
+    public int MaxAmmo => magazineSize;
 
     float nextFireTime;
     bool isReloading;
